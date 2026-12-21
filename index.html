@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Creative Strategy Portfolio - Pham Thanh Lam</title>
+<meta name="claude:search" content="Creative Strategist portfolio for mobile games by Pham Thanh Lam, in English. The page opens with three phones playing real ads, then walks through three case studies: Khu Vuon Tren May (a farm game), Chinese Poker and a creative proposal for Screwdom 3D. Visitors scroll to read, play the videos, and tap storyboard beats to scrub the demo video. Light, soft look with a rounded serif and pastel gradients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a soft, airy site. Hero = three phones playing the real ads. Each case is a tinted world of its own:
+   big numeral, one-line problem, then text and phone alternating sides. Boldness lives in the type and the phones; the rest stays quiet. */
+:root{
+  color-scheme: light;
+  --bg:#FAF9FD;
+  --surface:#FFFFFF;
+  --ink:#1E1B34;
+  --muted:#6B6885;
+  --line:#EBE8F4;
+  --accent:#5B4FE0;
+  --accent-soft:#EEEBFF;
+  --peach:#FFD9C2; --mint:#CDEFDC; --lilac:#DCD5FF; --sun:#FFE7B8;
+  --c1:#E3F6EA; --c1-ink:#1B6E46; --c1-2:#F4FBF0;
+  --c2:#FFE6E0; --c2-ink:#B23A29; --c2-2:#FFF4EC;
+  --c3:#FFECD4; --c3-ink:#A65808; --c3-2:#FFF8E8;
+  --font-display:"Fraunces","Be Vietnam Pro",Georgia,serif;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-xl:40px; --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --shadow-sm:0 1px 2px rgba(30,27,52,.04),0 8px 24px -14px rgba(30,27,52,.16);
+  --shadow-lg:0 2px 4px rgba(30,27,52,.04),0 30px 60px -28px rgba(30,27,52,.28);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;font-variation-settings:"SOFT" 100}
+em{font-style:italic}
+.num{font-variant-numeric:tabular-nums}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+
+/* scroll progress + nav */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:30;background:linear-gradient(90deg,#FF9F6E,var(--accent));transform-origin:0 50%;transform:scaleX(0)}
+.nav{position:sticky;top:14px;z-index:20;margin-top:14px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:var(--shadow-sm)}
+.nav-name{font-family:var(--font-display);font-size:19px;white-space:nowrap}
+.nav-name i{color:var(--accent)}
+.nav-links{display:flex;gap:2px;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav-links a{white-space:nowrap}
+.hero > *{min-width:0}
+.nav-links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);padding:8px 15px;border-radius:999px;transition:background .25s,color .25s}
+.nav-links a:hover{color:var(--ink);background:rgba(30,27,52,.05)}
+.nav-links a[aria-current="true"]{color:var(--ink);background:var(--accent-soft)}
+.nav-links a.cta{background:var(--ink);color:#fff;margin-left:6px}
+.nav-links a.cta:hover{background:var(--accent)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center;padding:72px 0 56px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+.blob.b1{width:460px;height:460px;background:var(--lilac);right:-60px;top:20px}
+.blob.b2{width:380px;height:380px;background:var(--peach);right:240px;top:260px;animation-delay:-5s}
+.blob.b3{width:320px;height:320px;background:var(--mint);left:-120px;top:340px;animation-delay:-9s;opacity:.6}
+@keyframes drift{to{transform:translate(30px,-26px) scale(1.08)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--line);padding:7px 16px 7px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+.hero h1{font-size:clamp(42px,6.3vw,84px);line-height:1.02;margin:26px 0 22px;font-weight:380}
+.hero h1 em{color:var(--accent);position:relative;white-space:nowrap}
+.hero h1 svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.hero h1 path{fill:none;stroke:#FFB28A;stroke-width:5;stroke-linecap:round}
+.lede{font-size:18.5px;color:var(--muted);max-width:50ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15.5px;padding:14px 24px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:0 14px 30px -14px rgba(30,27,52,.6)}
+.btn.primary:hover{transform:translateY(-2px);background:var(--accent)}
+.btn.ghost{background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.btn.ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn .arr{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+
+.stage{position:relative;height:520px}
+.hp{position:absolute;top:50%;left:50%;width:218px;aspect-ratio:9/16;border-radius:34px;background:var(--ink);padding:7px;box-shadow:var(--shadow-lg)}
+.hp video,.hp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;background:#111}
+.hp.left{transform:translate(-118%,-46%) rotate(-9deg) scale(.86);animation:fl1 7s ease-in-out infinite alternate}
+.hp.mid{transform:translate(-50%,-52%);z-index:2;animation:fl2 6s ease-in-out infinite alternate}
+.hp.right{transform:translate(18%,-44%) rotate(9deg) scale(.86);animation:fl3 8s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(-118%,-49%) rotate(-7deg) scale(.86)}}
+@keyframes fl2{to{transform:translate(-50%,-55%)}}
+@keyframes fl3{to{transform:translate(18%,-47%) rotate(7deg) scale(.86)}}
+.float{position:absolute;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:999px;padding:9px 16px 9px 12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px;white-space:nowrap;animation:bob 5s ease-in-out infinite alternate}
+.float::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#2FBF71)}
+.float.f1{left:0;top:66px}
+.float.f2{right:-6px;top:150px;--dot:#B9B6C8;animation-delay:-2s}
+.float.f3{left:31%;bottom:40px;--dot:#2FBF71;animation-delay:-3.4s}
+@keyframes bob{to{transform:translateY(-10px)}}
+
+/* stats + marquee */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.stat{padding:28px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;margin-bottom:10px;font-variation-settings:"SOFT" 100}
+.stat span{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
+.marquee{margin:34px 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee ul{display:flex;gap:44px;list-style:none;width:max-content;animation:slide 36s linear infinite;font-family:var(--font-display);font-size:22px;color:#A9A6C0;font-style:italic}
+.marquee li{white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee li::after{content:"";width:6px;height:6px;border-radius:50%;background:#D6D3E6}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.section{padding:96px 0 24px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(30px,4vw,48px);max-width:18ch}
+.sec-head p{color:var(--muted);max-width:38ch}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;position:relative}
+.method::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.method li{padding-right:28px;position:relative}
+.method .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-family:var(--font-display);font-style:italic;font-size:24px;margin-bottom:20px;position:relative;box-shadow:var(--shadow-sm);transition:background .35s,color .35s,transform .35s var(--ease)}
+.method li:hover .n{background:var(--ink);color:#fff;transform:scale(1.08)}
+.method h3{font-size:25px;margin-bottom:8px}
+.method p{font-size:15px;color:var(--muted)}
+.method a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.method a:hover{text-decoration:underline}
+
+/* case */
+.case{--tint:var(--c1);--tint2:var(--c1-2);--tint-ink:var(--c1-ink);margin:56px 0;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden}
+.case.c2{--tint:var(--c2);--tint2:var(--c2-2);--tint-ink:var(--c2-ink)}
+.case.c3{--tint:var(--c3);--tint2:var(--c3-2);--tint-ink:var(--c3-ink)}
+.case-head{position:relative;padding:56px 56px 48px;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,var(--tint2) 55%,var(--surface) 100%);overflow:hidden}
+.case-head .big{position:absolute;right:36px;top:-34px;font-family:var(--font-display);font-style:italic;font-size:260px;line-height:1;color:var(--tint-ink);opacity:.09;pointer-events:none;font-variation-settings:"SOFT" 100}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.tag{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--tint-ink)}
+.tag.solid{background:var(--tint-ink);color:#fff}
+.case-head h2{font-size:clamp(30px,4.3vw,54px);max-width:19ch;position:relative}
+.case-head h2 em{color:var(--tint-ink)}
+.case-head > p{margin-top:16px;max-width:58ch;color:var(--ink);opacity:.76;position:relative}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;position:relative}
+.res{background:rgba(255,255,255,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-md);padding:20px 22px;transition:transform .35s var(--ease),box-shadow .35s}
+.res:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.res b{display:block;font-family:var(--font-display);font-weight:400;font-size:38px;color:var(--tint-ink);line-height:1;margin-bottom:8px;font-variation-settings:"SOFT" 100}
+.res span{font-size:14.5px;line-height:1.45;display:block}
+.case-body{padding:52px 56px 60px;display:grid;gap:60px}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.kicker h3{font-size:30px}
+.kicker .pill{font-size:12.5px;font-weight:700;color:var(--tint-ink);background:var(--tint);padding:4px 12px;border-radius:999px}
+
+/* flow with arrows */
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.step{position:relative;border-radius:var(--r-md);padding:24px;background:var(--bg);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;width:10px;height:10px;border-right:2px solid #C5C1DA;border-top:2px solid #C5C1DA;transform:translateY(-50%) rotate(45deg)}
+.step .label{color:var(--tint-ink);display:block;margin-bottom:10px}
+.step p{font-size:15.5px}
+.step p + p{margin-top:8px;color:var(--muted)}
+.step.decide{background:var(--ink);border-color:var(--ink);color:#fff}
+.step.decide .label{color:#FFC9A8}
+.step.decide p + p{color:#C9C6DE}
+.step.decide p:first-of-type{font-family:var(--font-display);font-size:24px;line-height:1.15}
+
+/* split rows: text + media */
+.split{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.split.flip{grid-template-columns:280px 1fr}
+.split.flip .media{order:-1}
+.split h4{font-size:28px;margin-bottom:6px}
+.split .sub{font-size:14px;font-weight:600;color:var(--tint-ink);margin-bottom:18px;display:block}
+.lines{display:grid;gap:0}
+.line{display:grid;grid-template-columns:108px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.line:first-child{border-top:0}
+.line dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.line.miss dt{color:#B23A29}
+.outcome{margin-top:16px;border-radius:var(--r-sm);background:var(--c1);padding:16px 20px;display:flex;gap:14px;align-items:baseline;font-size:15.5px}
+.outcome b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c1-ink);white-space:nowrap}
+.media{display:grid;justify-items:center}
+
+/* phone video */
+.phone{width:100%;max-width:250px}
+.screen{position:relative;border-radius:34px;background:var(--ink);padding:7px;box-shadow:var(--shadow-lg);transition:transform .45s var(--ease)}
+.phone:hover .screen{transform:translateY(-6px) rotate(-1deg)}
+.screen video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:#111}
+.play{position:absolute;inset:7px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(20,18,40,.45));transition:opacity .3s}
+.play span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.play span::after{content:"";border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.play:hover span{transform:scale(1.1)}
+.phone.playing .play{opacity:0;pointer-events:none}
+.phone figcaption{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.45;text-align:center}
+.phone figcaption b{display:block;color:var(--ink);font-weight:600}
+
+.compare{display:grid;gap:12px;width:100%}
+.cmp{border-radius:var(--r-md);padding:20px;border:1px solid var(--line);background:var(--bg)}
+.cmp .label{display:block;margin-bottom:6px;color:var(--muted)}
+.cmp b{font-family:var(--font-display);font-weight:400;font-size:21px;display:block;line-height:1.15;margin-bottom:4px}
+.cmp span{font-size:14px;color:var(--muted)}
+.cmp.old b{text-decoration:line-through;text-decoration-color:#D98A7D;color:var(--muted)}
+.cmp.new{background:var(--tint);border-color:transparent}
+.cmp.new .label{color:var(--tint-ink)}
+.cmp-arrow{justify-self:center;width:12px;height:12px;border-right:2px solid #C5C1DA;border-bottom:2px solid #C5C1DA;transform:rotate(45deg)}
+
+.note{border-radius:var(--r-lg);background:linear-gradient(120deg,var(--accent-soft),#FBEFF5);padding:30px 34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.note .label{color:var(--accent)}
+.note p{font-family:var(--font-display);font-size:23px;line-height:1.3;font-variation-settings:"SOFT" 100}
+
+/* phases (case 2) */
+.phase{display:grid;grid-template-columns:96px 1fr auto;gap:36px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.phase:first-of-type{border-top:0;padding-top:8px}
+.phase:last-of-type{padding-bottom:0}
+.phase .n{font-family:var(--font-display);font-style:italic;font-size:84px;line-height:.9;color:var(--tint-ink);opacity:.3;align-self:start;font-variation-settings:"SOFT" 100}
+.phase h4{font-size:30px;margin-bottom:16px}
+.phase .media{display:flex;gap:18px}
+.phase .phone{width:190px}
+.phase.wide{grid-template-columns:96px 1fr}
+.phase.wide .media{grid-column:2;justify-content:flex-start;align-items:flex-start;margin-top:4px}
+.screen.r45 video{aspect-ratio:4/5}
+.verdict{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.verdict.lost{background:#FBE3DE;color:#A2382A}
+.verdict.won{background:#DDF3E6;color:#1B6E46}
+.phone.dim .screen{filter:saturate(.75)}
+
+/* case 3 */
+.assume{border:1.5px dashed var(--tint-ink);border-radius:var(--r-lg);padding:28px 32px;background:var(--tint2);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.assume .label{color:var(--tint-ink)}
+.assume p{font-family:var(--font-display);font-size:24px;line-height:1.28;font-variation-settings:"SOFT" 100}
+.gates{display:grid;gap:10px}
+.gate-head,.gate{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:10px;align-items:center}
+.gate-head span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px}
+.gate{border:1px solid var(--line);border-radius:var(--r-md);padding:10px;background:var(--surface);transition:transform .35s var(--ease),box-shadow .35s,opacity .35s}
+.gate:hover{transform:translateX(6px);box-shadow:var(--shadow-sm)}
+.gate .who{padding:6px 10px}
+.gate .who b{display:block;font-weight:600}
+.gate .who small{color:var(--muted);font-size:13px}
+.cell{border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.35;min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.cell b{font-size:13px;display:flex;align-items:center;gap:7px}
+.cell b::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.cell.ok{background:var(--c1);color:var(--c1-ink)}
+.cell.no{background:var(--c2);color:var(--c2-ink)}
+.cell.no b::before{border-radius:2px}
+.cell small{color:var(--ink);opacity:.72;font-size:12.5px;margin-top:2px}
+.gate.out{opacity:.72}
+.gate.out:hover{opacity:1}
+.gate.pick{border:2px solid var(--c1-ink);background:linear-gradient(90deg,#F2FBF5,#fff);box-shadow:var(--shadow-sm);padding:14px 10px}
+.gate.pick .who b{font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.1}
+.gate.pick .who small{color:var(--c1-ink);font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proof div{border-radius:var(--r-md);padding:24px 22px;background:var(--bg);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,background .35s}
+.proof div:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm);background:var(--tint2)}
+.proof .label{display:block;color:var(--muted);margin-bottom:14px}
+.proof b{display:block;font-family:var(--font-display);font-weight:400;font-size:44px;color:var(--tint-ink);line-height:1;margin-bottom:12px;font-variation-settings:"SOFT" 100}
+.proof span{font-size:14.5px;line-height:1.45;display:block}
+.src{font-size:13px;color:var(--muted);margin-top:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 32px;background:var(--surface)}
+.card h4{font-size:26px;margin-bottom:14px}
+.card p{font-size:15.5px}
+.card p + p{margin-top:10px}
+.quote{font-family:var(--font-display);font-size:23px;line-height:1.3;font-variation-settings:"SOFT" 100}
+.quote em{color:var(--tint-ink)}
+.drivers{list-style:none;display:grid;gap:10px}
+.drivers li{display:grid;grid-template-columns:118px 1fr;gap:12px;font-size:15px;align-items:baseline}
+.drivers b{font-size:13px;font-weight:700;color:var(--tint-ink);background:var(--tint);padding:4px 12px;border-radius:999px;justify-self:start}
+.rule{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;font-weight:600;color:var(--tint-ink)}
+.direction{position:relative;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:48px;overflow:hidden}
+.direction::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#FF9F5A 0%,transparent 68%);right:-120px;top:-180px;opacity:.5}
+.direction .label{color:#FFC98A;position:relative}
+.direction h3{font-size:clamp(38px,5.6vw,68px);margin:12px 0 14px;position:relative}
+.direction h3 em{color:#FFB877}
+.direction > p{color:#D3D0E6;max-width:56ch;position:relative}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;position:relative}
+.pillar{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-md);padding:22px;transition:transform .35s var(--ease),background .35s}
+.pillar:hover{transform:translateY(-5px);background:rgba(255,255,255,.12)}
+.pillar .label{color:#FFC98A;font-size:11.5px}
+.pillar h4{font-size:23px;margin:10px 0 8px}
+.pillar p{font-size:14px;color:#D3D0E6;line-height:1.5}
+.pillar.made{background:#fff;color:var(--ink)}
+.pillar.made:hover{background:#fff}
+.pillar.made .label{color:var(--tint-ink)}
+.pillar.made p{color:var(--muted)}
+.demo{display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center}
+.beats{display:grid;gap:10px;position:relative}
+.beat{display:grid;grid-template-columns:84px 1fr;gap:18px;text-align:left;width:100%;border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;background:var(--surface);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s,background .35s}
+.beat:hover{transform:translateX(6px);box-shadow:var(--shadow-sm)}
+.beat .t b{font-family:var(--font-display);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.beat .t small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.beat p{font-size:15px}
+.beat .drv{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--tint-ink);background:var(--tint);padding:3px 11px;border-radius:999px}
+.beat.on{border-color:var(--tint-ink);background:var(--tint2);box-shadow:var(--shadow-sm);transform:translateX(6px)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.round{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 30px}
+.round .label{color:var(--tint-ink)}
+.round h4{font-size:26px;margin:6px 0 16px}
+.round ul{list-style:none;display:grid;gap:8px}
+.round li{display:grid;grid-template-columns:76px 1fr;gap:12px;font-size:15px;padding:10px 14px;border-radius:var(--r-sm);background:var(--bg)}
+.round li b{font-weight:700;color:var(--tint-ink)}
+.round li.ctrl{background:var(--ink);color:#fff}
+.round li.ctrl b{color:#FFC98A}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.read div{border-radius:var(--r-md);padding:18px 20px;background:var(--tint2);font-size:15px}
+.read .label{display:block;color:var(--tint-ink);margin-bottom:4px}
+
+/* toolkit + contact */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{font-size:13.5px;font-weight:500;background:var(--bg);border:1px solid var(--line);padding:6px 14px;border-radius:999px;transition:background .25s,transform .25s var(--ease)}
+.pills span:hover{background:var(--accent-soft);transform:translateY(-2px)}
+.contact{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:72px 56px;margin:96px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.contact::before,.contact::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.42}
+.contact::before{width:380px;height:380px;background:var(--accent);left:-120px;bottom:-200px}
+.contact::after{width:320px;height:320px;background:#FF9F6E;right:-90px;top:-170px}
+.contact > *{position:relative}
+.contact h2{font-size:clamp(36px,5vw,62px)}
+.contact h2 em{color:#FFB877}
+.contact ul{list-style:none;display:grid;gap:4px}
+.contact li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16px}
+.contact li span{color:#AFACC8;font-size:13.5px;padding-top:2px}
+.contact a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);transition:border-color .25s,color .25s}
+.contact a:hover{color:#FFB877;border-color:#FFB877}
+.foot-note{font-size:13px;color:var(--muted);text-align:center;max-width:640px;margin:0 auto 10px;padding:0 20px;line-height:1.5}
+.foot{font-size:13px;color:var(--muted);text-align:center;padding-bottom:40px}
+
+/* motion: reveal + hero load */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero .ld{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.js .hero h1 svg{animation:draw 1s .9s var(--ease) both}
+@keyframes draw{from{clip-path:inset(-60% 100% -60% 0)}to{clip-path:inset(-60% -5% -60% 0)}}
+.js .stage{opacity:0;animation:stagein 1.1s .25s var(--ease) forwards}
+@keyframes stagein{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .stage{height:440px;max-width:520px;width:100%;margin:0 auto}
+  .hp{width:184px}
+  .case-head,.case-body{padding-left:28px;padding-right:28px}
+  .case-head .big{font-size:170px;right:10px;top:-16px}
+  .flow,.duo,.rounds,.read,.results{grid-template-columns:1fr}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(135deg)}
+  .split,.split.flip,.demo{grid-template-columns:1fr;gap:28px}
+  .split.flip .media{order:0}
+  .phase{grid-template-columns:1fr;gap:16px}
+  .phase .n{font-size:56px}
+  .phase .media{flex-wrap:wrap}
+  .phase.wide .media{grid-column:1}
+  .proof,.pillars,.stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .method{grid-template-columns:1fr 1fr;gap:32px 0}
+  .method::before{display:none}
+  .gate-head{display:none}
+  .gate{grid-template-columns:1fr 1fr}
+  .gate .who{grid-column:1/-1}
+  .cell::before{content:attr(data-q);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+  .contact{grid-template-columns:1fr;padding:48px 28px}
+  .direction{padding:32px 26px}
+  .note,.assume{grid-template-columns:1fr;gap:10px}
+  .nav-name{display:none}
+  .nav-in{padding:6px;justify-content:center}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav-links a{padding:8px 9px;font-size:13px}
+  .nav-links a.cta{display:none}
+  .stage{height:360px}
+  .hp{width:150px;border-radius:26px;padding:5px}
+  .hp video{border-radius:21px}
+  .float.f2{right:0;top:auto;bottom:78px}
+  .float.f1{top:20px}
+  .float.f3{left:12px;bottom:24px}
+  .proof,.pillars,.stats,.method{grid-template-columns:1fr}
+  .stat{border-left:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0}
+  .line,.drivers li,.contact li{grid-template-columns:1fr;gap:4px}
+  .beat{grid-template-columns:1fr;gap:8px}
+  .phase .phone{width:calc(50% - 9px)}
+  .hold{width:100%}
+  .case{border-radius:var(--r-lg)}
+  .section{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .hero .ld,.js .stage{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+
+  <nav class="nav" aria-label="Navigation">
+    <div class="nav-in">
+      <span class="nav-name">Pham Thanh Lam<i>.</i></span>
+      <div class="nav-links" id="navlinks">
+        <a href="#kvtm">Khu Vườn Trên Mây</a>
+        <a href="#poker">Chinese Poker</a>
+        <a href="#screwdom">Screwdom 3D</a>
+        <a href="#contact" class="cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div>
+      <span class="eyebrow ld">UA &amp; Creative Strategist · Mobile Games</span>
+      <h1 class="ld" style="--d:.08s">Read the data to find <em>the right audience<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 60 2, 110 20, 160 9 S 250 4, 296 12"/></svg></em>, then build creative for them.</h1>
+      <p class="lede ld" style="--d:.18s">I am Pham Thanh Lam. I run UA and creative strategy for Casual and Card games at ZingPlay Game Studios (VNG). Here are 2 cases that ran live and 1 proposal I built specifically for iKame.</p>
+      <div class="hero-cta ld" style="--d:.28s">
+        <a class="btn primary" href="#kvtm">See the 3 case studies <span class="arr"></span></a>
+        <a class="btn ghost" href="#screwdom">Proposal for iKame</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Three sample ads playing">
+      <div class="hp left"><video muted loop playsinline preload="metadata" poster="media/poker-ugc-arrange.jpg" src="media/poker-ugc-arrange.mp4"></video></div>
+      <div class="hp mid"><video muted loop playsinline preload="metadata" poster="media/kvtm-skit.jpg" src="media/kvtm-skit.mp4"></video></div>
+      <div class="hp right"><video muted loop playsinline preload="metadata" poster="media/screwdom-demo.jpg" src="media/screwdom-demo.mp4"></video></div>
+      <span class="float f1">Chinese Poker · broke the plateau</span>
+      <span class="float f2">Proposal · not run live</span>
+      <span class="float f3">Farm game skit · CPI down sharply</span>
+    </div>
+  </header>
+
+  <div class="stats rv">
+    <div class="stat"><b class="num">2x-5x</b><span>paid budget scaled, with CPI and ROAS 20-50% better</span></div>
+    <div class="stat"><b class="num" data-count="2.5" data-dec="1" data-suf="x">2.5x</b><span>Khu Vườn Trên Mây reached its all-time peak in revenue and userbase</span></div>
+    <div class="stat"><b class="num" data-count="45" data-pre="+" data-suf="%">+45%</b><span>Chinese Poker line revenue in 7 months</span></div>
+    <div class="stat"><b class="num" data-count="1000" data-suf="+" data-sep=",">1,000+</b><span>creatives in 10 weeks through a self-built AI pipeline</span></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <ul>
+      <li>Meta</li><li>AppLovin</li><li>Google Ads</li><li>Apple Ads</li><li>TikTok</li><li>Mintegral</li><li>Sensor Tower</li><li>AppsFlyer</li>
+      <li>Meta</li><li>AppLovin</li><li>Google Ads</li><li>Apple Ads</li><li>TikTok</li><li>Mintegral</li><li>Sensor Tower</li><li>AppsFlyer</li>
+    </ul>
+  </div>
+
+  <section class="section" aria-labelledby="cach-lam">
+    <div class="sec-head rv">
+      <h2 id="cach-lam">One method, <em>repeated</em> across all three cases.</h2>
+      <p>Creative does not start with an idea. It starts with knowing who you are talking to.</p>
+    </div>
+    <ol class="method">
+      <li class="rv"><span class="n">1</span><h3>Diagnose</h3><p>Read the numbers to see whether the problem sits in the audience, the creative or the product. <a href="#kvtm">See Case 1</a></p></li>
+      <li class="rv" style="--d:.08s"><span class="n">2</span><h3>Hypothesis</h3><p>One clear sentence: who, why they would install, and which metric proves it. <a href="#poker">See Case 2</a></p></li>
+      <li class="rv" style="--d:.16s"><span class="n">3</span><h3>Direction</h3><p>Turn insight into a direction, pillars and a brief the team can produce from. <a href="#screwdom">See Case 3</a></p></li>
+      <li class="rv" style="--d:.24s"><span class="n">4</span><h3>Test and learn</h3><p>Change one variable at a time. Scale what wins, and know why the rest lost.</p></li>
+    </ol>
+  </section>
+
+  <!-- CASE 1 -->
+  <article class="case c1 rv" id="kvtm" data-nav>
+    <div class="case-head">
+      <span class="big" aria-hidden="true">01</span>
+      <div class="tags">
+        <span class="tag solid">Case 01</span>
+        <span class="tag">Khu Vườn Trên Mây</span>
+        <span class="tag">Farm game · Vietnam</span>
+        <span class="tag">Meta + AppLovin</span>
+      </div>
+      <h2>Breaking the growth ceiling of a game that has run ads <em>for years</em>.</h2>
+      <div class="results">
+        <div class="res"><b class="num" data-count="2.5" data-dec="1" data-suf="x">2.5x</b><span>revenue and userbase, the highest scale in the game's history</span></div>
+        <div class="res"><b>2 new sources</b><span>a new audience on Meta, plus AppLovin as a new channel</span></div>
+        <div class="res"><b>Into the FTUE</b><span>the ad's gameplay is being built into the game with the Product team</span></div>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div class="rv">
+        <div class="kicker"><h3>From problem to decision</h3></div>
+        <div class="flow">
+          <div class="step">
+            <span class="label">Problem</span>
+            <p>90% of budget sat on Meta, on one winning concept: the cloud tiers.</p>
+            <p>In 2025 every variant was tried: motion, voiceover, characters, seasonal themes. CTI still fell sharply.</p>
+          </div>
+          <div class="step">
+            <span class="label">Diagnose</span>
+            <p>Engagement drifted to older users: accidental clicks, store visits, no install.</p>
+            <p>The nostalgia audience was used up. More clones would only dilute it further.</p>
+          </div>
+          <div class="step decide">
+            <span class="label">Decision</span>
+            <p>Stop cloning the old concept.</p>
+            <p>Open a completely new audience along 2 parallel tracks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split rv">
+        <div>
+          <h4>The old winner: cloud tiers</h4>
+          <span class="sub">Who it reached, and why it ran out</span>
+          <dl class="lines">
+            <div class="line"><dt>Who</dt><dd>People who played the PC version on Zing Me in the early 2010s. Born in the 1980s and 1990s, they are now parents in their 30s and 40s.</dd></div>
+            <div class="line"><dt>Why they installed</dt><dd>Nostalgia. The ad shows the same floating garden, tier after tier, that they grew as students, now on mobile. A small share came because those players invited friends and family.</dd></div>
+            <div class="line miss"><dt>The limit</dt><dd>A fixed pool of past players. Once most of them had come back, no new variant could make it bigger.</dd></div>
+          </dl>
+        </div>
+        <div class="media">
+          <figure class="phone" data-player>
+            <div class="screen r45">
+              <video playsinline preload="none" poster="media/kvtm-cloud.jpg" src="media/kvtm-cloud.mp4"></video>
+              <button class="play" aria-label="Play the cloud tiers video"><span></span></button>
+            </div>
+            <figcaption><b>Cloud tiers, the old winner</b>Opens on "Parents born in the 80s and 90s, remember waiting for the harvest?"</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="split flip rv">
+        <div>
+          <h4>Track A. A new audience on Meta</h4>
+          <span class="sub">Replace the first 3 seconds entirely</span>
+          <dl class="lines">
+            <div class="line"><dt>Hypothesis</dt><dd>Many people share the profile of current players but have never heard of the game. A different opening makes them stop and watch.</dd></div>
+            <div class="line"><dt>Execution</dt><dd>Tested many opening styles. Live-action comedy skits delivered the cheapest CPI, so they were produced at volume by occupation: female office workers, male laborers, online shop owners.</dd></div>
+            <div class="line miss"><dt>Trade-off</dt><dd>Retention is lower than the nostalgia audience because they have never played the game.</dd></div>
+          </dl>
+          <div class="outcome"><b>Result</b><span>CPI dropped sharply, so RR/eCPI and ROAS both went up.</span></div>
+        </div>
+        <div class="media">
+          <figure class="phone" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/kvtm-skit.jpg" src="media/kvtm-skit.mp4"></video>
+              <button class="play" aria-label="Play the Khu Vườn Trên Mây skit video"><span></span></button>
+            </div>
+            <figcaption><b>Live-action skit</b>Opens with a family moment, then moves into the game.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="split rv">
+        <div>
+          <h4>Track B. A new channel: AppLovin</h4>
+          <span class="sub">Playables placed inside hypercasual games</span>
+          <dl class="lines">
+            <div class="line"><dt>Hypothesis</dt><dd>A survey showed our players also enjoy hypercasual games. Playables placed inside those games should reach the same audience.</dd></div>
+            <div class="line miss"><dt>Trial and error</dt><dd>The first version installed cheaply but churned early, with very low revenue, because players made no decisions of their own.</dd></div>
+            <div class="line"><dt>Adjustment</dt><dd>Version 1 was tap and swipe in a fixed order. Version 2 was rebuilt as Arcade Idle 3D with the game's real art: players steer a character to pick strawberries, sell to the owl and run machines to unlock new cloud tiers.</dd></div>
+          </dl>
+          <div class="outcome"><b>Result</b><span>Retention dipped slightly, in exchange for an audience far more willing to pay.</span></div>
+        </div>
+        <div class="media">
+          <figure class="phone" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/kvtm-arcade.jpg" src="media/kvtm-arcade.mp4"></video>
+              <button class="play" aria-label="Play the Arcade Idle playable footage"><span></span></button>
+            </div>
+            <figcaption><b>Playable v2, in-game footage</b>Arcade Idle 3D: move, harvest, sell to the owl, unlock the next tier.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="note rv">
+        <span class="label">Long term</span>
+        <p>To avoid ads that promise one thing while the game delivers another, I am working with the Product team to bring the Arcade Idle loop into the game's opening.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- CASE 2 -->
+  <article class="case c2 rv" id="poker" data-nav>
+    <div class="case-head">
+      <span class="big" aria-hidden="true">02</span>
+      <div class="tags">
+        <span class="tag solid">Case 02</span>
+        <span class="tag">Chinese Poker</span>
+        <span class="tag">Card game · Asia, US, LATAM</span>
+      </div>
+      <h2>Breaking a plateau, then taking the game where <em>nobody knows the rules</em>.</h2>
+      <div class="results">
+        <div class="res"><b class="num" data-count="45" data-pre="+" data-suf="%">+45%</b><span>revenue across the whole line in 7 months</span></div>
+        <div class="res"><b class="num">#2</b><span>a new title went from soft launch to the line's second-highest earner</span></div>
+        <div class="res"><b class="num">x2</b><span>Retention in new markets (US, LATAM)</span></div>
+      </div>
+    </div>
+
+    <div class="case-body" style="gap:0">
+      <section class="phase wide rv">
+        <span class="n" aria-hidden="true">1</span>
+        <div>
+          <h4>Core markets going flat</h4>
+          <dl class="lines">
+            <div class="line"><dt>Problem</dt><dd>Ads were too polished and looked just like competitors', pushing CPM up. Players scrolled past them as just another casino ad.</dd></div>
+            <div class="line"><dt>Hypothesis</dt><dd>Players are mostly working-class and prefer everyday, raw, funny content.</dd></div>
+            <div class="line"><dt>Execution</dt><dd>Asked creators for permission to use real card-playing footage, then multiplied it by hand, setting, music and text.</dd></div>
+          </dl>
+          <div class="outcome"><b>Result</b><span>Broke through the plateau and scaled across the market.</span></div>
+        </div>
+        <div class="media">
+          <figure class="phone dim" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/poker-polished.jpg" src="media/poker-polished.mp4"></video>
+              <button class="play" aria-label="Play the polished competitor-style video"><span></span></button>
+            </div>
+            <figcaption><span class="verdict lost">Before</span><b>Polished, casino style</b>Jackpot counter, gold frames, free-chips offer: the same look as every rival.</figcaption>
+          </figure>
+          <figure class="phone" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/poker-ugc-arrange.jpg" src="media/poker-ugc-arrange.mp4"></video>
+              <button class="play" aria-label="Play the real card arranging video"><span></span></button>
+            </div>
+            <figcaption><span class="verdict won">Winner</span><b>Arranging real cards</b>Real hands, real cards.</figcaption>
+          </figure>
+          <figure class="phone" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/poker-ugc-pov.jpg" src="media/poker-ugc-pov.mp4"></video>
+              <button class="play" aria-label="Play the player&#x27;s point of view video"><span></span></button>
+            </div>
+            <figcaption><span class="verdict won">Winner</span><b>Player's point of view</b>Filmed from above the table.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="phase rv">
+        <span class="n" aria-hidden="true">2</span>
+        <div>
+          <h4>Into the US and LATAM</h4>
+          <dl class="lines">
+            <div class="line"><dt>Problem</dt><dd>The same winners from phase 1 (real-card arranging and player's point of view) brought very cheap installs in the US and LATAM. But those players quit during the tutorial or lost everything in their first matches.</dd></div>
+            <div class="line"><dt>Hypothesis</dt><dd>They like card games but do not understand the rules. The ad itself has to teach them.</dd></div>
+            <div class="line"><dt>Execution</dt><dd>30-60 second videos teaching the basics, with analogies to sports they know such as football, plus step-by-step tutorial playables.</dd></div>
+          </dl>
+          <div class="outcome"><b>Result</b><span>Accepted a higher CPM, and Retention doubled in return.</span></div>
+        </div>
+        <div class="media">
+          <figure class="phone" data-player>
+            <div class="screen">
+              <video playsinline preload="none" poster="media/poker-tutorial.jpg" src="media/poker-tutorial.mp4"></video>
+              <button class="play" aria-label="Play the rules tutorial video"><span></span></button>
+            </div>
+            <figcaption><b>Rules tutorial video</b>The 3 hands and card rankings.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="phase rv">
+        <span class="n" aria-hidden="true">3</span>
+        <div>
+          <h4>Knowing when to stop</h4>
+          <dl class="lines">
+            <div class="line"><dt>Reality</dt><dd>A niche game has limits. Even with constant refreshes, the audience saturates just as in Case 1.</dd></div>
+            <div class="line"><dt>Execution</dt><dd>Proactively proposed a controlled budget reduction.</dd></div>
+          </dl>
+          <div class="outcome"><b>Result</b><span>Kept ROAS stable instead of forcing unprofitable volume.</span></div>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <!-- CASE 3 -->
+  <article class="case c3 rv" id="screwdom" data-nav>
+    <div class="case-head">
+      <span class="big" aria-hidden="true">03</span>
+      <div class="tags">
+        <span class="tag solid">Case 03</span>
+        <span class="tag">Screwdom 3D</span>
+        <span class="tag">Proposal built for iKame</span>
+        <span class="tag">Not run live</span>
+      </div>
+      <h2>A new growth source for Screwdom 3D <em>without cannibalizing</em> any iKame title.</h2>
+      <p>I set the brief myself, pulled public data, chose the audience, wrote the direction and built a demo video. This is how I would work in this role.</p>
+    </div>
+
+    <div class="case-body">
+      <div class="assume rv">
+        <span class="label">Assumption</span>
+        <p>Screwdom 3D needs one more player audience in the US, and it must not overlap with any game iKame is currently running.</p>
+      </div>
+
+      <div class="rv">
+        <div class="kicker"><h3>Choosing the audience with 4 questions</h3></div>
+        <div class="gates">
+          <div class="gate-head"><span>Candidate audience</span><span>Fits the gameplay?</span><span>Big enough?</span><span>Room left?</span><span>Clear of iKame?</span></div>
+          <div class="gate out">
+            <div class="who"><b>Coloring + sort</b><small>Jewel Coloring</small></div>
+            <div class="cell ok" data-q="Fits the gameplay"><b>Pass</b><small>affinity 23.9x</small></div>
+            <div class="cell ok" data-q="Big enough"><b>Pass</b></div>
+            <div class="cell no" data-q="Room left"><b>Out</b><small>Jam/Sort already took 10-11%</small></div>
+            <div class="cell no" data-q="Clear of iKame"><b>Out</b><small>Color ASMR</small></div>
+          </div>
+          <div class="gate out">
+            <div class="who"><b>Pure coloring</b><small>Happy Color</small></div>
+            <div class="cell ok" data-q="Fits the gameplay"><b>Pass</b><small>affinity 3.62x</small></div>
+            <div class="cell ok" data-q="Big enough"><b>Pass</b></div>
+            <div class="cell ok" data-q="Room left"><b>Pass</b></div>
+            <div class="cell no" data-q="Clear of iKame"><b>Out</b><small>Color ASMR</small></div>
+          </div>
+          <div class="gate out">
+            <div class="who"><b>Word and Solitaire</b><small>Solitaire Associations</small></div>
+            <div class="cell ok" data-q="Fits the gameplay"><b>Pass</b><small>affinity 12.7x</small></div>
+            <div class="cell no" data-q="Big enough"><b>Out</b><small>downloads down 60%+</small></div>
+            <div class="cell ok" data-q="Room left"><b>Pass</b></div>
+            <div class="cell no" data-q="Clear of iKame"><b>Out</b><small>Word Jam</small></div>
+          </div>
+          <div class="gate out">
+            <div class="who"><b>Farm</b><small>Township</small></div>
+            <div class="cell ok" data-q="Fits the gameplay"><b>Pass</b></div>
+            <div class="cell ok" data-q="Big enough"><b>Pass</b></div>
+            <div class="cell ok" data-q="Room left"><b>Pass</b></div>
+            <div class="cell no" data-q="Clear of iKame"><b>Out</b><small>Farm City</small></div>
+          </div>
+          <div class="gate pick">
+            <div class="who"><b>Merge-story</b><small>Gossip Harbor, Travel Town · Chosen audience</small></div>
+            <div class="cell ok" data-q="Fits the gameplay"><b>Pass</b><small>affinity 5.13x</small></div>
+            <div class="cell ok" data-q="Big enough"><b>Pass</b><small>about 10M DAU</small></div>
+            <div class="cell ok" data-q="Room left"><b>Pass</b><small>only 1.18% taken</small></div>
+            <div class="cell ok" data-q="Clear of iKame"><b>Pass</b><small>no story-driven merge-2 game yet</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="kicker"><h3>Four numbers that made me choose Merge-story</h3></div>
+        <div class="proof">
+          <div><span class="label">Fit</span><b class="num" data-count="5.13" data-dec="2" data-suf="x">5.13x</b><span>Screwdom players are 5 times more likely than average users to play Gossip Harbor.</span></div>
+          <div><span class="label">Value</span><b class="num" data-count="10.99" data-dec="2" data-pre="$">$10.99</b><span>Revenue per download of this audience, against $4.05 for Screwdom.</span></div>
+          <div><span class="label">Room left</span><b class="num">1 / 100</b><span>Only 1 in 100 Gossip Harbor players also plays Screwdom. Pixel Flow already has 5.</span></div>
+          <div><span class="label">Safe</span><b class="num">0 / 728</b><span>Checked all 728 iKame apps: no story-driven merge-2 game is currently live.</span></div>
+        </div>
+        <p class="src">Source: Sensor Tower, App Overlap and Demographics, US market, iOS + Android, 06-11/2026.</p>
+      </div>
+
+      <div class="duo rv">
+        <div class="card">
+          <span class="label" style="color:var(--tint-ink)">Player insight</span>
+          <p class="quote" style="margin-top:12px">They love turning a messy place into a cozy one. What they cannot stand is <em>order that is almost complete, with one piece missing</em>.</p>
+          <p style="color:var(--muted);margin-top:14px">Women, around 32-35. Screwdom gives exactly that feeling: remove one screw at a time until the house is tidy.</p>
+        </div>
+        <div class="card">
+          <span class="label" style="color:var(--tint-ink)">What makes this audience's ads win</span>
+          <ul class="drivers" style="margin-top:14px">
+            <li><b>Empathy</b><span>Open with someone in trouble.</span></li>
+            <li><b>Cliffhanger</b><span>Cut before the story is resolved.</span></li>
+            <li><b>Curiosity</b><span>Plant a question that stays unanswered.</span></li>
+            <li><b>Depth</b><span>The end card shows how much game is left.</span></li>
+          </ul>
+          <p class="rule">Rule: borrow the drivers, not the drama. Gameplay in the ad must be the real gameplay.</p>
+        </div>
+      </div>
+
+      <div class="direction rv">
+        <span class="label">Creative direction</span>
+        <h3>Order, <em>left unfinished</em>.</h3>
+        <p>Show the viewer a house that is almost cleared, then stop with exactly one screw left. To finish it, they have to play.</p>
+        <div class="pillars">
+          <div class="pillar made"><span class="label">Pillar 1 · Demo built</span><h4>So close</h4><p>Lose because of one missed screw. The itch only goes away by installing.</p></div>
+          <div class="pillar"><span class="label">Pillar 2</span><h4>Found it!</h4><p>The moment of spotting the hard-to-find screw.</p></div>
+          <div class="pillar"><span class="label">Pillar 3</span><h4>Smooth as water</h4><p>An unbroken chain of screws coming out and boxes filling up, pure visual satisfaction.</p></div>
+          <div class="pillar"><span class="label">Character layer</span><h4>Someone to rescue</h4><p>Add a character to the house, so that losing means letting someone down.</p></div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="kicker"><h3>Demo</h3><span class="pill">Pillar 1 + character layer</span></div>
+        <div class="demo">
+          <figure class="phone" data-player id="demo-phone" style="max-width:270px">
+            <div class="screen">
+              <video playsinline preload="none" poster="media/screwdom-demo.jpg" src="media/screwdom-demo.mp4" id="demo-video"></video>
+              <button class="play" aria-label="Play the Screwdom demo video"><span></span></button>
+            </div>
+            <figcaption><b>"Grandma's locked in"</b>22.8 seconds, built entirely with code and AI.</figcaption>
+          </figure>
+          <div>
+            <div class="beats" id="beats">
+              <button class="beat" data-s="0" data-e="3"><span class="t"><b>Hook</b><small>0-3s</small></span><span><p>Grandma knocks on the window for help. "Grandma's locked in. Unscrew her window!" The orange screw holding the window blends into the roof.</p><span class="drv">Empathy, challenge</span></span></button>
+              <button class="beat" data-s="3" data-e="12"><span class="t"><b>Play</b><small>3-12s</small></span><span><p>Real gameplay: rotate the 3D house, send screws to the box of the same color. Clear all screws on a piece and it falls off.</p><span class="drv">Instant reward</span></span></button>
+              <button class="beat" data-s="12" data-e="15"><span class="t"><b>Tension</b><small>12-15s</small></span><span><p>Grandma points straight at the orange screw. The player's hand still taps a yellow one.</p><span class="drv">Near win</span></span></button>
+              <button class="beat" data-s="15" data-e="23"><span class="t"><b>End</b><small>15-22.8s</small></span><span><p>"Out of space!" The screen turns grey, the lights go out, Grandma sits down crying. End card: "Grandma's still in there. Free her."</p><span class="drv">The itch of unfinished business</span></span></button>
+            </div>
+            <p class="hint">Tap any beat to jump the video to that moment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="kicker"><h3>Test plan</h3><span class="pill">One variable per cell</span></div>
+        <div class="rounds">
+          <div class="round">
+            <span class="label">Round 1</span>
+            <h4>Pick the direction</h4>
+            <ul>
+              <li class="ctrl"><b>A0</b><span>Screwdom's best-performing live creative, as the control.</span></li>
+              <li><b>A1</b><span>So close</span></li>
+              <li><b>A2</b><span>Found it!</span></li>
+              <li><b>A3</b><span>Smooth as water</span></li>
+            </ul>
+          </div>
+          <div class="round">
+            <span class="label">Round 2</span>
+            <h4>Optimize the winner</h4>
+            <ul>
+              <li><b>Hook</b><span>The find-the-screw challenge, or open on the ending and rewind.</span></li>
+              <li><b>Pacing</b><span>The 22.8s cut, or a 15s cut.</span></li>
+              <li><b>Ending</b><span>Cut mid-action, or freeze frame.</span></li>
+              <li><b>End card</b><span>"Finish it." or "Can you spot it?"</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="read">
+          <div><span class="label">Leading metrics</span>3-second hold rate and completion rate.</div>
+          <div><span class="label">Deciding metrics</span>IPM and CPI against A0. Anything that does not beat A0 is dropped.</div>
+          <div><span class="label">Audience check</span>D1 retention and share of women 35+ among users from the winning cell.</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section" aria-labelledby="cong-cu">
+    <div class="sec-head rv">
+      <h2 id="cong-cu">Unblocking <em>production</em>.</h2>
+      <p>A good idea that waits two weeks for production becomes an old idea.</p>
+    </div>
+    <div class="duo">
+      <div class="card rv">
+        <h4>A self-built AI pipeline</h4>
+        <p>I use AI agents and image, video and 3D generation tools to build demos for the Multimedia team and launch test ads myself. Steady output: 20 creatives a day per game.</p>
+        <div class="pills"><span>Claude Code</span><span>Gemini</span><span>Veo</span><span>Nano Banana</span><span>3D and auto-rig</span></div>
+      </div>
+      <div class="card rv" style="--d:.1s">
+        <h4>Platforms and data</h4>
+        <p>Metrics I read every day: CTR, IPM, CVR, CPI, ROAS, Retention.</p>
+        <div class="pills"><span>Meta</span><span>AppLovin</span><span>Google</span><span>Apple Ads</span><span>TikTok</span><span>Mintegral</span><span>Sensor Tower</span><span>AppsFlyer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact rv" id="contact" data-nav>
+    <h2>I would love to talk further with <em>the iKame team</em>.</h2>
+    <ul>
+      <li><span>Email</span><a href="mailto:lampham24042003@gmail.com">lampham24042003@gmail.com</a></li>
+      <li><span>Phone</span><b style="font-weight:500">(+84) 945 945 167</b></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/thanh-lam-ph%E1%BA%A1m-0355b7305" rel="noopener noreferrer nofollow">linkedin.com/in/thanh-lam-phạm-0355b7305</a></li>
+    </ul>
+  </footer>
+  <p class="foot-note">Most ads shown here are publicly available in the Meta Ad Library, and market data comes from Sensor Tower. Everything is included in this personal portfolio with my manager's permission.</p>
+  <p class="foot">Pham Thanh Lam · Creative Strategy Portfolio · 2026</p>
+
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // count-up, runs once when a number scrolls in
+  function countUp(el){
+    if (el.dataset.done || reduce) return; el.dataset.done = 1;
+    var end = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0), pre = el.dataset.pre||'', suf = el.dataset.suf||'', sep = el.dataset.sep||'';
+    var t0 = performance.now(), dur = 1300;
+    function fmt(v){ var s = v.toFixed(dec); if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, sep); return pre + s + suf; }
+    (function tick(t){
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * e);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(end);
+    })(t0);
+  }
+
+  // reveal on scroll
+  var rv = $('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        $('[data-count]', e.target).forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+    var nums = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ countUp(e.target); nums.unobserve(e.target);} }); }, {threshold:.6});
+    $('[data-count]').forEach(function(el){ nums.observe(el); });
+
+    // nav highlight
+    var links = $('#navlinks a');
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); });
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    $('[data-nav]').forEach(function(s){ spy.observe(s); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // hero videos: quiet autoplay
+  if (!reduce) $('.stage video').forEach(function(v, i){
+    setTimeout(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }, 500 + i * 350);
+  });
+
+  // players: one at a time, with sound
+  var players = $('[data-player]');
+  players.forEach(function(fig){
+    var v = fig.querySelector('video'), btn = fig.querySelector('.play');
+    btn.addEventListener('click', function(){
+      players.forEach(function(o){ if (o !== fig) o.querySelector('video').pause(); });
+      v.controls = true;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    });
+    v.addEventListener('play', function(){ fig.classList.add('playing'); });
+    v.addEventListener('pause', function(){ if (v.ended || v.currentTime === 0) fig.classList.remove('playing'); });
+    v.addEventListener('ended', function(){ fig.classList.remove('playing'); v.controls = false; });
+  });
+
+  // storyboard synced to the demo video
+  var dv = document.getElementById('demo-video'), beats = $('#beats .beat');
+  function mark(){
+    var t = dv.currentTime, started = t > 0 || !dv.paused;
+    beats.forEach(function(b){ b.classList.toggle('on', started && t >= +b.dataset.s && t < +b.dataset.e); });
+  }
+  dv.addEventListener('timeupdate', mark);
+  dv.addEventListener('ended', function(){ beats.forEach(function(b){ b.classList.remove('on'); }); });
+  beats.forEach(function(b){
+    b.addEventListener('click', function(){
+      players.forEach(function(o){ var ov = o.querySelector('video'); if (ov !== dv) ov.pause(); });
+      var go = function(){ dv.currentTime = +b.dataset.s + 0.05; dv.controls = true; var p = dv.play(); if (p && p.catch) p.catch(function(){}); };
+      if (dv.readyState >= 1) go(); else { dv.addEventListener('loadedmetadata', go, {once:true}); dv.load(); }
+      if (innerWidth < 980) document.getElementById('demo-phone').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
