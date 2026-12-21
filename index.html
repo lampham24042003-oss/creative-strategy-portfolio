@@ -211,7 +211,7 @@ em{font-style:italic}
 .phase .n{font-family:var(--font-display);font-style:italic;font-size:84px;line-height:.9;color:var(--tint-ink);opacity:.3;align-self:start;font-variation-settings:"SOFT" 100}
 .phase h4{font-size:30px;margin-bottom:16px}
 .phase .media{display:flex;gap:18px}
-.phase .phone{width:190px}
+.phase .phone{width:190px;flex:0 0 190px}
 .phase.wide{grid-template-columns:96px 1fr}
 .phase.wide .media{grid-column:2;justify-content:flex-start;align-items:flex-start;margin-top:4px}
 .screen.r45 video{aspect-ratio:4/5}
@@ -342,7 +342,9 @@ em{font-style:italic}
   .split.flip .media{order:0}
   .phase{grid-template-columns:1fr;gap:16px}
   .phase .n{font-size:56px}
-  .phase .media{flex-wrap:wrap}
+  .phase .media{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:18px;width:100%;justify-content:start}
+  .phase.wide .media{grid-template-columns:repeat(3,minmax(0,200px))}
+  .phase .phone{width:100%;max-width:none;flex:none}
   .phase.wide{grid-template-columns:1fr}
   .phase.wide .media{grid-column:1}
   .proof,.pillars,.stats{grid-template-columns:1fr 1fr}
@@ -376,7 +378,9 @@ em{font-style:italic}
   .stat:first-child{border-top:0}
   .line,.drivers li,.contact li{grid-template-columns:1fr;gap:4px}
   .beat{grid-template-columns:1fr;gap:8px}
-  .phase .phone{width:calc(50% - 9px)}
+  .phase .media,.phase.wide .media{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;justify-content:stretch}
+  .phase .media > .phone:only-child{grid-column:1/-1;justify-self:center;width:min(240px,100%)}
+  .phase.wide .media > .phone:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
   .hold{width:100%}
   .case{border-radius:var(--r-lg)}
   .section{padding-top:64px}
@@ -456,7 +460,7 @@ em{font-style:italic}
   </section>
 
   <!-- CASE 1 -->
-  <article class="case c1 rv" id="kvtm" data-nav>
+  <article class="case c1" id="kvtm" data-nav>
     <div class="case-head">
       <span class="big" aria-hidden="true">01</span>
       <div class="tags">
@@ -568,7 +572,7 @@ em{font-style:italic}
   </article>
 
   <!-- CASE 2 -->
-  <article class="case c2 rv" id="poker" data-nav>
+  <article class="case c2" id="poker" data-nav>
     <div class="case-head">
       <span class="big" aria-hidden="true">02</span>
       <div class="tags">
@@ -658,7 +662,7 @@ em{font-style:italic}
   </article>
 
   <!-- CASE 3 -->
-  <article class="case c3 rv" id="screwdom" data-nav>
+  <article class="case c3" id="screwdom" data-nav>
     <div class="case-head">
       <span class="big" aria-hidden="true">03</span>
       <div class="tags">
@@ -886,6 +890,27 @@ em{font-style:italic}
       });
     }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
     rv.forEach(function(el){ io.observe(el); });
+    // fallback: Safari can miss intersections far down a long page, so also check positions on scroll
+    var showVisible = function(){
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      rv.forEach(function(el){
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0 || r.bottom <= 0){
+          el.classList.add('in');
+          $('[data-count]', el).forEach(countUp);
+          io.unobserve(el);
+        }
+      });
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){ ticking = false; showVisible(); });
+    }, {passive:true});
+    window.addEventListener('resize', showVisible);
+    window.addEventListener('load', showVisible);
+    setTimeout(showVisible, 600);
     var nums = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ countUp(e.target); nums.unobserve(e.target);} }); }, {threshold:.6});
     $('[data-count]').forEach(function(el){ nums.observe(el); });
 
